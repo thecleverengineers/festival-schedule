@@ -1,0 +1,389 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Hornbill Festival Design System - Nagaland Cultural Colors & Motifs
+All colors MUST be HSL following traditional Naga tribal palette.
+*/
+
+@layer base {
+  :root {
+    /* Base colors - warm earth tones */
+    --background: 42 15% 97%;
+    --foreground: 25 25% 15%;
+
+    /* Card system - natural materials */
+    --card: 40 25% 95%;
+    --card-foreground: 25 25% 15%;
+
+    /* Popover system */
+    --popover: 40 25% 95%;
+    --popover-foreground: 25 25% 15%;
+
+    /* Primary - Deep earth brown (traditional Naga) */
+    --primary: 25 35% 25%;
+    --primary-foreground: 42 25% 95%;
+
+    /* Secondary - Warm tribal red */
+    --secondary: 8 65% 45%;
+    --secondary-foreground: 42 25% 95%;
+
+    /* Muted - Soft earth */
+    --muted: 40 15% 90%;
+    --muted-foreground: 25 20% 45%;
+
+    /* Accent - Golden tribal yellow */
+    --accent: 45 85% 55%;
+    --accent-foreground: 25 25% 15%;
+
+    /* Status colors */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 42 25% 95%;
+    --success: 120 45% 45%;
+    --success-foreground: 42 25% 95%;
+    --warning: 38 85% 55%;
+    --warning-foreground: 25 25% 15%;
+
+    /* UI elements */
+    --border: 40 15% 85%;
+    --input: 40 15% 92%;
+    --ring: 25 35% 25%;
+
+    /* Cultural gradients */
+    --gradient-tribal: linear-gradient(135deg, hsl(25 35% 25%), hsl(8 65% 45%));
+    --gradient-earth: linear-gradient(180deg, hsl(42 15% 97%), hsl(40 25% 95%));
+    --gradient-festival: linear-gradient(45deg, hsl(8 65% 45%), hsl(45 85% 55%));
+
+    /* Shadows with cultural warmth */
+    --shadow-warm: 0 4px 20px hsl(25 35% 25% / 0.1);
+    --shadow-tribal: 0 8px 30px hsl(8 65% 45% / 0.15);
+    --shadow-glow: 0 0 40px hsl(45 85% 55% / 0.2);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark mode - Night festival atmosphere */
+    --background: 25 25% 8%;
+    --foreground: 42 25% 95%;
+
+    --card: 25 20% 12%;
+    --card-foreground: 42 25% 95%;
+
+    --popover: 25 20% 12%;
+    --popover-foreground: 42 25% 95%;
+
+    --primary: 45 85% 55%;
+    --primary-foreground: 25 25% 8%;
+
+    --secondary: 8 65% 45%;
+    --secondary-foreground: 42 25% 95%;
+
+    --muted: 25 15% 18%;
+    --muted-foreground: 40 15% 70%;
+
+    --accent: 8 65% 45%;
+    --accent-foreground: 42 25% 95%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 42 25% 95%;
+    --success: 120 45% 45%;
+    --success-foreground: 42 25% 95%;
+    --warning: 38 85% 55%;
+    --warning-foreground: 25 25% 8%;
+
+    --border: 25 15% 22%;
+    --input: 25 15% 18%;
+    --ring: 45 85% 55%;
+
+    /* Dark gradients */
+    --gradient-tribal: linear-gradient(135deg, hsl(25 25% 8%), hsl(8 65% 45%));
+    --gradient-earth: linear-gradient(180deg, hsl(25 25% 8%), hsl(25 20% 12%));
+    --gradient-festival: linear-gradient(45deg, hsl(8 65% 45%), hsl(45 85% 55%));
+
+    /* Dark shadows */
+    --shadow-warm: 0 4px 20px hsl(25 25% 8% / 0.5);
+    --shadow-tribal: 0 8px 30px hsl(8 65% 45% / 0.3);
+    --shadow-glow: 0 0 40px hsl(45 85% 55% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  /* Tribal pattern background utility */
+  .tribal-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, hsl(var(--accent) / 0.05) 2px, transparent 2px),
+      radial-gradient(circle at 75% 75%, hsl(var(--secondary) / 0.05) 2px, transparent 2px);
+    background-size: 40px 40px;
+  }
+
+  /* Floating cultural motifs animation */
+  .floating-motifs {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .floating-motifs::before,
+  .floating-motifs::after {
+    content: '🦅';
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.1;
+    animation: float 20s infinite linear;
+  }
+
+  .floating-motifs::before {
+    top: 20%;
+    left: 10%;
+    animation-delay: -5s;
+  }
+
+  .floating-motifs::after {
+    top: 60%;
+    right: 15%;
+    animation-delay: -12s;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-100vh) rotate(360deg); }
+  }
+
+  /* Cultural animations */
+  .animate-fade-up {
+    animation: fade-up 0.6s ease-out forwards;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes glow {
+    from {
+      text-shadow: 0 0 20px hsl(var(--accent) / 0.3);
+    }
+    to {
+      text-shadow: 0 0 30px hsl(var(--accent) / 0.6), 0 0 40px hsl(var(--secondary) / 0.3);
+    }
+  }
+
+  /* Glow effects for headings */
+  .text-glow {
+    text-shadow: 0 0 20px hsl(var(--accent) / 0.5), 0 0 40px hsl(var(--accent) / 0.3);
+  }
+
+  /* Additional button styles */
+  .btn-tribal {
+    @apply bg-gradient-to-r from-primary to-secondary text-primary-foreground font-semibold py-3 px-6 rounded-lg shadow-warm transition-all duration-300 hover:shadow-tribal hover:scale-105;
+  }
+
+  /* Scroll animations */
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: var(--transition-smooth);
+  }
+
+  .animate-on-scroll.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Mobile gesture animations */
+  .animate-tribal-pulse {
+    animation: tribal-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes tribal-pulse {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 hsl(var(--secondary) / 0.4);
+    }
+    50% {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px 10px hsl(var(--secondary) / 0);
+    }
+  }
+
+  /* Scale animation for cards */
+  .animate-scale-in {
+    animation: scale-in 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.8) translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  /* Fade in animation */
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Hide scrollbar for mobile day tabs */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Mobile responsive improvements */
+  @media (max-width: 768px) {
+    .cultural-card {
+      @apply shadow-sm hover:shadow-md;
+    }
+    
+    .animate-on-scroll {
+      animation-delay: 0s !important;
+    }
+  }
+}
+
+@layer components {
+  /* Status badges */
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .status-completed {
+    @apply bg-success/10 text-success border border-success/20;
+  }
+
+  .status-live {
+    @apply bg-destructive/10 text-destructive border border-destructive/20 animate-pulse;
+  }
+
+  .status-upcoming {
+    @apply bg-accent/10 text-accent border border-accent/20;
+  }
+
+  /* Cultural card styles */
+  .cultural-card {
+    @apply bg-card border border-border rounded-lg shadow-warm transition-all duration-300 hover:shadow-tribal hover:scale-105;
+  }
+
+  /* Festival button variants */
+  .btn-festival {
+    @apply bg-gradient-to-r from-secondary to-accent text-secondary-foreground font-semibold py-3 px-6 rounded-lg shadow-warm transition-all duration-300 hover:shadow-tribal hover:scale-105;
+  }
+
+  .btn-tribal {
+    @apply bg-primary text-primary-foreground font-semibold py-2 px-4 rounded-lg border-2 border-primary/20 transition-all duration-300 hover:bg-primary/90 hover:border-accent;
+  }
+}
+
+/* Enhanced animations for better UX */
+.animate-tribal-pulse {
+  animation: tribal-pulse 2s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+.hover-scale {
+  transition: transform 0.2s ease-out;
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+/* Scroll animations */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Enhanced card hover effects */
+.cultural-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cultural-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Status indicator animations */
+@keyframes tribal-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--secondary) / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(var(--secondary) / 0.6);
+  }
+}
+
+@keyframes glow {
+  0% {
+    text-shadow: 0 0 20px hsl(var(--accent) / 0.5);
+  }
+  100% {
+    text-shadow: 0 0 40px hsl(var(--accent) / 0.8);
+  }
+}
